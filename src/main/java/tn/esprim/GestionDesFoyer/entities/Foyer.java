@@ -1,5 +1,6 @@
 package tn.esprim.GestionDesFoyer.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.Set;
@@ -16,6 +17,7 @@ public class Foyer {
     private String nomFoyer;
     private Long capaciteFoyer;
 
+    @JsonIgnore
     @OneToOne(mappedBy = "foyer")
     private Universite universite;
 
