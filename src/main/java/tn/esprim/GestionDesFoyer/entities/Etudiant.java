@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import java.util.Set;
 import java.util.Date;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 
@@ -23,6 +25,8 @@ public class Etudiant {
     @JsonFormat(pattern = "yyyy-MM--dd")
     private Date dateNaissance;
 
+    @JsonIgnore
     @ManyToMany(mappedBy = "etudiants")
     private Set<Reservation> reservations;
+
 }

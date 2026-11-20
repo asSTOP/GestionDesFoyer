@@ -36,4 +36,8 @@ public class ChambreServiceImpl implements IChambreService {
     public void removeChambre(Long id) {
         chambreRepository.deleteById(id);
     }
+    @Override
+    public List<Chambre> getChambresParNomUniversite(String nomUniversite) {
+        return chambreRepository.trouverChambresParNomUniversite(nomUniversite);
+    }
 }

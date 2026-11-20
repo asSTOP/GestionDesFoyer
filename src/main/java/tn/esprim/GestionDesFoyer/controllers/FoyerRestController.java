@@ -45,4 +45,11 @@ public class FoyerRestController {
     public void remove(@PathVariable Long id) {
         foyerService.removeFoyer(id);
     }
+
+    @Operation(description = "Ajouter un foyer avec ses blocs et l'affecter à une université")
+    @PostMapping("/add-foyer-tp-universite/{idUniversite}")
+    public Foyer ajouterFoyerEtAffecterAUniversite(@RequestBody Foyer foyer,
+                                                   @PathVariable("idUniversite") Long idUniversite) {
+        return foyerService.ajouterFoyerEtAffecterAUniversite(foyer, idUniversite);
+    }
 }

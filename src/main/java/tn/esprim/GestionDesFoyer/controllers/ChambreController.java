@@ -45,4 +45,10 @@ public class ChambreController {
     public void remove(@PathVariable Long id) {
         chambreService.removeChambre(id);
     }
+
+    @Operation(description = "Afficher les chambres d'une université par son nom")
+    @GetMapping("/par-universite/{nomUniversite}")
+    public List<Chambre> getChambresParNomUniversite(@PathVariable("nomUniversite") String nomUniversite) {
+        return chambreService.getChambresParNomUniversite(nomUniversite);
+    }
 }

@@ -45,4 +45,10 @@ public class BlocController {
     public void remove(@PathVariable Long id) {
         blocService.removeBloc(id);
     }
+    @Operation(description = "Affecter une liste de chambres (par numéro) à un bloc")
+    @PutMapping("/affecterChambres/{idBloc}")
+    public Bloc affecterChambresABloc(@PathVariable("idBloc") Long idBloc,
+                                      @RequestBody List<Long> numChambres) {
+        return blocService.affecterChambresABloc(numChambres, idBloc);
+    }
 }

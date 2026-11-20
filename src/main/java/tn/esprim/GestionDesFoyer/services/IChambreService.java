@@ -9,4 +9,4 @@ public interface IChambreService {
     Chambre addChambre(Chambre chambre);
     Chambre updateChambre(Chambre chambre);
     void removeChambre(Long id);
-}
+    List<Chambre> getChambresParNomUniversite(String nomUniversite);}
