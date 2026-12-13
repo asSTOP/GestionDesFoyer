@@ -21,6 +21,6 @@ public class Bloc {
     private Foyer foyer;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "bloc")
+    @OneToMany(mappedBy = "bloc", fetch = FetchType.EAGER)
     private Set<Chambre> chambres;
 }

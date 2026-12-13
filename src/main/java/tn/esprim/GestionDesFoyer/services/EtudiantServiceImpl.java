@@ -1,8 +1,12 @@
 package tn.esprim.GestionDesFoyer.services;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprim.GestionDesFoyer.dto.EtudiantRequestDto;
+import tn.esprim.GestionDesFoyer.dto.EtudiantResponseDto;
 import tn.esprim.GestionDesFoyer.entities.Etudiant;
+import tn.esprim.GestionDesFoyer.mapper.EtudiantMapper;
 import tn.esprim.GestionDesFoyer.repositories.EtudiantRepository;
 import java.util.List;
 
@@ -11,6 +15,7 @@ import java.util.List;
 public class EtudiantServiceImpl implements IEtudiantService {
 
     private final EtudiantRepository etudiantRepository;
+    private final EtudiantMapper etudiantMapper;
 
     @Override
     public List<Etudiant> retrieveAllEtudiants() {
@@ -18,13 +23,17 @@ public class EtudiantServiceImpl implements IEtudiantService {
     }
 
     @Override
-    public Etudiant retrieveEtudiant(Long id) {
-        return etudiantRepository.findById(id).orElse(null);
+    public EtudiantResponseDto retrieveEtudiant(Long etudiantId) {
+        Etudiant etudiant = etudiantRepository.findById(etudiantId)
+                .orElseThrow(() -> new EntityNotFoundException("Etudiant introuvable : " + etudiantId));
+        return etudiantMapper.toResponseDto(etudiant);
     }
 
     @Override
-    public Etudiant addEtudiant(Etudiant etudiant) {
-        return etudiantRepository.save(etudiant);
+    public EtudiantResponseDto addEtudiant(EtudiantRequestDto dto) {
+        Etudiant etudiant = etudiantMapper.toEntity(dto);      // RequestDto -> entity
+        Etudiant saved = etudiantRepository.save(etudiant);
+        return etudiantMapper.toResponseDto(saved);            // entity -> ResponseDto
     }
 
     @Override

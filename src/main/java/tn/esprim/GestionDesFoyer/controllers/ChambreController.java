@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprim.GestionDesFoyer.entities.Chambre;
+import tn.esprim.GestionDesFoyer.entities.TypeChambre;
 import tn.esprim.GestionDesFoyer.services.IChambreService;
 import java.util.List;
 
@@ -46,9 +47,41 @@ public class ChambreController {
         chambreService.removeChambre(id);
     }
 
-    @Operation(description = "Afficher les chambres d'une université par son nom")
-    @GetMapping("/par-universite/{nomUniversite}")
-    public List<Chambre> getChambresParNomUniversite(@PathVariable("nomUniversite") String nomUniversite) {
+    @Operation(description = "Afficher les chambres d'une université par son nom (JPQL)")
+    @GetMapping("/getChambresParNomUniversite/{nomUniv}")
+    public List<Chambre> getChambresParNomUniversite(
+            @PathVariable("nomUniv") String nomUniversite) {
         return chambreService.getChambresParNomUniversite(nomUniversite);
+    }
+
+    @Operation(description = "Afficher les chambres d'une université par son nom (Keywords)")
+    @GetMapping("/getChambresParNomUniversiteKeywords/{nomUniv}")
+    public List<Chambre> getChambresParNomUniversiteKeywords(
+            @PathVariable("nomUniv") String nomUniversite) {
+        return chambreService.getChambresParNomUniversiteKeywords(nomUniversite);
+    }
+
+    @Operation(description = "Lister les chambres d'un bloc selon leur type (JPQL)")
+    @GetMapping("/getChambresParBlocEtType/{idBloc}/{typeC}")
+    public List<Chambre> getChambresParBlocEtType(
+            @PathVariable("idBloc") Long idBloc,
+            @PathVariable("typeC") TypeChambre typeC) {
+        return chambreService.getChambresParBlocEtType(idBloc, typeC);
+    }
+
+    @Operation(description = "Lister les chambres d'un bloc selon leur type (Keywords)")
+    @GetMapping("/getChambresParBlocEtTypeKeywords/{idBloc}/{typeC}")
+    public List<Chambre> getChambresParBlocEtTypeKeywords(
+            @PathVariable("idBloc") Long idBloc,
+            @PathVariable("typeC") TypeChambre typeC) {
+        return chambreService.getChambresParBlocEtTypeKeywords(idBloc, typeC);
+    }
+
+    @Operation(description = "Chambres non réservées d'une université, par type, pour l'année universitaire actuelle")
+    @GetMapping("/getChambresNonReserveParNomUniversiteEtTypeChambre/{nomUniv}/{type}")
+    public List<Chambre> getChambresNonReserveParNomUniversiteEtTypeChambre(
+            @PathVariable("nomUniv") String nomUniversite,
+            @PathVariable("type") TypeChambre type) {
+        return chambreService.getChambresNonReserveParNomUniversiteEtTypeChambre(nomUniversite, type);
     }
 }

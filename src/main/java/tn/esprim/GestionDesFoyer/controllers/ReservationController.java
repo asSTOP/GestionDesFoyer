@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprim.GestionDesFoyer.entities.Reservation;
 import tn.esprim.GestionDesFoyer.services.IReservationService;
 import java.util.List;
+import tn.esprim.GestionDesFoyer.dto.ReservationResponseDto;
 
 @Tag(name = "Gestion Reservation")
 @RestController
@@ -44,5 +45,29 @@ public class ReservationController {
     @DeleteMapping("/remove/{id}")
     public void remove(@PathVariable String id) {
         reservationService.removeReservation(id);
+    }
+
+    @Operation(description = "Consulter toutes les réservations (DTO)")
+    @GetMapping("/retrieve-all-reservations")
+    public List<ReservationResponseDto> retrieveAllReservations() {
+        return reservationService.retrieveAllReservationsDto();
+    }
+
+    @Operation(description = "Consulter les réservations d'un étudiant par son CIN (DTO)")
+    @GetMapping("/reservations/etudiant/{cinEtudiant}")
+    public List<ReservationResponseDto> retrieveReservationsParCin(@PathVariable("cinEtudiant") long cinEtudiant) {
+        return reservationService.retrieveReservationsParCinEtudiant(cinEtudiant);
+    }
+    @Operation(description = "Ajouter une réservation et l'affecter à une chambre du bloc et à un étudiant")
+    @PostMapping("/ajouterReservation/{idBloc}/{cinEtudiant}")
+    public Reservation ajouterReservation(@PathVariable("idBloc") long idBloc,
+                                          @PathVariable("cinEtudiant") long cinEtudiant) {
+        return reservationService.ajouterReservation(idBloc, cinEtudiant);
+    }
+
+    @Operation(description = "Annuler la réservation d'un étudiant par son cin")
+    @PutMapping("/annulerReservation/{cinEtudiant}")
+    public Reservation annulerReservation(@PathVariable("cinEtudiant") long cinEtudiant) {
+        return reservationService.annulerReservation(cinEtudiant);
     }
 }
