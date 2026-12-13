@@ -11,6 +11,8 @@ import java.util.HashSet;
 import java.util.List;
 import tn.esprim.GestionDesFoyer.dto.ReservationResponseDto;
 import tn.esprim.GestionDesFoyer.mapper.ReservationMapper;
+import java.util.Calendar;
+import java.util.Date;
 
 @Service
 @AllArgsConstructor
@@ -172,5 +174,15 @@ public class ReservationServiceImpl implements IReservationService {
                 .findByReservationsIdReservation(reservation.getIdReservation())
                 .orElse(null);
         return reservationMapper.toResponseDto(reservation, chambre);
+    }
+    @Override
+    public List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(Date anneeUniversite, String nomUniversite) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(anneeUniversite);
+        int annee = cal.get(Calendar.YEAR);
+        int mois = cal.get(Calendar.MONTH) + 1;
+        // l'année universitaire commence en septembre
+        String anneeUniv = (mois >= 9) ? annee + "-" + (annee + 1) : (annee - 1) + "-" + annee;
+        return reservationRepository.getReservationParAnneeUniversitaireEtNomUniversite(anneeUniv, nomUniversite);
     }
 }

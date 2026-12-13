@@ -8,6 +8,8 @@ import tn.esprim.GestionDesFoyer.entities.Reservation;
 import tn.esprim.GestionDesFoyer.services.IReservationService;
 import java.util.List;
 import tn.esprim.GestionDesFoyer.dto.ReservationResponseDto;
+import org.springframework.format.annotation.DateTimeFormat;
+import java.util.Date;
 
 @Tag(name = "Gestion Reservation")
 @RestController
@@ -69,5 +71,12 @@ public class ReservationController {
     @PutMapping("/annulerReservation/{cinEtudiant}")
     public Reservation annulerReservation(@PathVariable("cinEtudiant") long cinEtudiant) {
         return reservationService.annulerReservation(cinEtudiant);
+    }
+    @Operation(description = "Afficher les réservations d'une année universitaire et d'une université")
+    @GetMapping("/getReservationParAnneeUniversitaireEtNomUniversite")
+    public List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(
+            @RequestParam("anneeUniversite") @DateTimeFormat(pattern = "yyyy-MM-dd") Date anneeUniversite,
+            @RequestParam("nomUniversite") String nomUniversite) {
+        return reservationService.getReservationParAnneeUniversitaireEtNomUniversite(anneeUniversite, nomUniversite);
     }
 }
